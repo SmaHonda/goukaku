@@ -2,19 +2,35 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c0392b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="N1衝刺">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <title>N1 衝刺</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--sub:#777;--line:#e3dfd5;--acc:#c0392b;--ok:#2e8b57;--okbg:#e6f4ec;--ng:#c0392b;--ngbg:#fbeaea}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1b1d;--card:#26262a;--ink:#eee;--sub:#999;--line:#38383d;--okbg:#17352609;--ngbg:#3a1f1f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Noto Sans TC",system-ui,sans-serif;line-height:1.6}
-header{padding:14px 16px 0;max-width:720px;margin:auto}
-h1{font-size:18px;margin:0 0 10px}
-nav{display:flex;gap:6px;border-bottom:1px solid var(--line)}
-nav button{flex:1;padding:10px 4px;background:none;border:none;border-bottom:3px solid transparent;color:var(--sub);font-size:15px;cursor:pointer}
-nav button.on{color:var(--acc);border-color:var(--acc);font-weight:700}
-main{max-width:720px;margin:auto;padding:16px}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-size:16px;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,input,select,summary{font-family:inherit;touch-action:manipulation}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--navh:62px}
+header{position:sticky;top:0;z-index:20;background:var(--acc);color:#fff;padding:calc(var(--sat) + 8px) 16px 10px}
+.hrow{max-width:720px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0;letter-spacing:.5px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:720px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(var(--sab) + 4px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;padding:5px 2px;background:none;border:none;color:var(--sub);font-size:11px;cursor:pointer}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc);font-weight:700}
+main{max-width:720px;margin:auto;padding:14px 16px calc(var(--navh) + var(--sab) + 20px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .prog{font-size:13px;color:var(--sub);margin-bottom:6px;display:flex;justify-content:space-between}
 .bar{height:5px;background:var(--line);border-radius:3px;margin-bottom:16px;overflow:hidden}
@@ -46,7 +62,7 @@ main{max-width:720px;margin:auto;padding:16px}
 .seg{display:flex;gap:6px;margin-bottom:12px}
 .seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;font-size:14px;cursor:pointer}
 .seg button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
-.hint{font-size:13px;color:var(--sub);margin-bottom:4px}
+.hint{font-size:13px;color:var(--sub);margin-bottom:8px}
 .cz{font-size:20px;margin:6px 0 18px;line-height:1.9}
 .blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--acc)}
 .hit{color:var(--ok);font-weight:700;border-bottom:2px solid var(--ok)}
@@ -74,9 +90,27 @@ main{max-width:720px;margin:auto;padding:16px}
 .legend{font-size:12px;color:var(--sub);margin-top:8px}
 .bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .bk .btn{margin-top:0}
-.deck{display:flex;gap:6px;margin:0 0 10px}
-.deck button{padding:6px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--sub);font-size:14px;cursor:pointer}
-.deck button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.deck{display:flex;gap:6px;margin:0}
+.deck button{min-height:36px;padding:6px 18px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;background:transparent;color:#fff;font-size:15px;cursor:pointer}
+.deck button.on{background:#fff;border-color:#fff;color:var(--acc);font-weight:700}
+/* ---- 手機(iPhone 15 Pro Max 430x932)觸控尺寸 ---- */
+.card{padding:18px}
+.g{font-size:32px;line-height:1.35}
+.cz{font-size:21px}
+.opt{min-height:54px;padding:14px 16px;font-size:17px;border-radius:12px;line-height:1.45}
+.btn{min-height:48px;padding:12px 20px;font-size:16px;border-radius:12px}
+#next{position:sticky;bottom:calc(var(--navh) + var(--sab) + 10px);width:100%;z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.res{font-size:16px;scroll-margin-top:calc(var(--sat) + 70px)}
+.tools input,.tools select{min-height:46px;font-size:16px;border-radius:10px;padding:10px 12px}
+.seg button{min-height:46px;font-size:15px;border-radius:10px}
+.vbtn{min-height:44px;padding:10px 16px;font-size:15px;border-radius:10px}
+.vlink{display:inline-block;padding:10px 4px;font-size:14px}
+.row{padding:14px 16px}
+.row details summary{padding:8px 0;font-size:14px}
+.row details{font-size:14px}
+.cal-head button{width:46px;height:44px;border-radius:10px}
+.mn{font-size:15px}
+.ex .jp{font-size:17px}
 .note{font-size:12px;color:var(--sub);margin-top:14px}
 .score{font-size:46px;font-weight:700;color:var(--acc);text-align:center}
 .center{text-align:center}
@@ -84,16 +118,18 @@ main{max-width:720px;margin:auto;padding:16px}
 </head>
 <body>
 <header>
-  <h1>N1 衝刺</h1>
-  <div class="deck" id="deck"><button data-k="grammar">文法</button><button data-k="vocab">單字</button></div>
-  <nav id="nav">
-    <button data-t="quiz" class="on">刷題</button>
-    <button data-t="all">總覽</button>
-    <button data-t="weak">常錯 Top10</button>
-    <button data-t="cal">行事曆</button>
-  </nav>
+  <div class="hrow">
+    <h1>N1 衝刺</h1>
+    <div class="deck" id="deck"><button data-k="grammar">文法</button><button data-k="vocab">單字</button></div>
+  </div>
 </header>
 <main id="app"></main>
+<nav id="nav">
+  <button data-t="quiz" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span>刷題</span></button>
+  <button data-t="all"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>總覽</span></button>
+  <button data-t="weak"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>常錯</span></button>
+  <button data-t="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>行事曆</span></button>
+</nav>
 
 <script>
 /* ============ 設定區 ============ */
@@ -441,6 +477,7 @@ function renderQuiz(){
    ${done?resultHTML(it):""}
   </div>`;
   bindSeg();bindVid(app);
+  if(done){const r=$(".res");if(r)r.scrollIntoView({block:"nearest",behavior:"smooth"})}
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   const nx=$("#next");if(nx)nx.onclick=()=>{Q.i++;Q.picked=null;renderQuiz();scrollTo(0,0)};
 }
@@ -539,7 +576,7 @@ function renderCal(){
   app.innerHTML=`<div class="cal-head"><button id="pm">‹</button><b>${calY} 年 ${calM+1} 月</b><button id="nm">›</button></div>
   <div class="cal-grid">${["日","一","二","三","四","五","六"].map(w=>`<div class="cw">${w}</div>`).join("")}${cells}</div>
   <div class="legend">格子下方數字＝當天練習的不重複${DK().name}數；顏色越深練習越多（1–4、5–9、10–19、20 以上）。</div>
-  <div class="sum"><div><b>${monthDays}</b>本月練習天數</div><div><b>${monthIds.size}</b>本月不重複${DK().name}</div><div><b>${monthQ}</b>本月答題數</div><div><b>${streak()}</b>連續天數</div></div>
+  <div class="sum"><div><b>${monthDays}</b>本月練習天數</div><div><b>${monthIds.size}</b>本月${DK().name}數</div><div><b>${monthQ}</b>本月答題數</div><div><b>${streak()}</b>連續天數</div></div>
   ${detail}
   <div class="card" style="margin-top:18px"><b>資料備份與還原</b>
    <div class="note" style="margin:6px 0 0">文法與單字的作答紀錄和行事曆都存在這個網址的瀏覽器裡（localhost、檔案、GitHub Pages 各自獨立）。換網址或清除瀏覽器資料前，請先匯出備份（文法與單字會一起備份）。目前題庫累計練習 ${totalDays} 天。</div>
@@ -641,8 +678,9 @@ document.querySelectorAll("#deck button").forEach(b=>b.onclick=()=>setDeck(b.dat
   const one=(name,s)=>({builtin:`${name}：內建題庫`,fail:`${name}：讀取試算表失敗，改用內建題庫`,sheet:`${name}：試算表（${DATAS[name==="文法"?"grammar":"vocab"].length} 個）`}[s]);
   const msg=SHEET_ID?`${one("文法",src.grammar)}；${one("單字",src.vocab)}。若讀取失敗，請確認共用設定為「知道連結的人可檢視」、分頁名稱正確且已連上網路。`:"目前使用內建題庫（尚未設定 SHEET_ID）。";
   const n=document.createElement("div");n.className="note";n.textContent=msg+" 作答紀錄存於此瀏覽器（localStorage）。";
-  n.style.cssText="max-width:720px;margin:0 auto;padding:0 16px 30px";document.body.appendChild(n);
+  n.style.cssText="max-width:720px;margin:0 auto;padding:0 16px 20px";document.body.appendChild(n);
 })();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
