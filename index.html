@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#c0392b">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="N1衝刺">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
@@ -16,7 +17,7 @@
 <title>N1 衝刺</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#222;--sub:#777;--line:#e3dfd5;--acc:#c0392b;--ok:#2e8b57;--okbg:#e6f4ec;--ng:#c0392b;--ngbg:#fbeaea}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1b1d;--card:#26262a;--ink:#eee;--sub:#999;--line:#38383d;--okbg:#17352609;--ngbg:#3a1f1f}}
+
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Noto Sans TC",system-ui,sans-serif;line-height:1.6}
 html{-webkit-text-size-adjust:100%}
@@ -114,21 +115,168 @@ main{max-width:720px;margin:auto;padding:14px 16px calc(var(--navh) + var(--sab)
 .note{font-size:12px;color:var(--sub);margin-top:14px}
 .score{font-size:46px;font-weight:700;color:var(--acc);text-align:center}
 .center{text-align:center}
+/* ==== 柔和插畫風主題（粉膚色／奶油／藏青／珊瑚橘）==== */
+:root{
+  --bg:#f6e4dc;--card:#fffaf5;--opt:#ffffff;--ink:#2b2d52;--sub:#85809a;--line:#efdcd1;
+  --acc:#c8604e;--coral:#e98d7c;--coral-d:#cf6f5e;--peach:#f6dfc9;--violet:#8f8dbb;--slate:#9fb3c8;
+  --ok:#3f8f7a;--okbg:#e2f1eb;--ng:#cf5a4a;--ngbg:#fbe3de;
+  --pri:#2b2d5b;--pri-fg:#fbefe3;--shadow:0 10px 28px rgba(43,45,91,.10);
+  --navh:88px;
+}
+
+body{background:linear-gradient(180deg,#f4d8d2 0%,#f7e6da 45%,#f6e3c8 100%);background-color:var(--bg);color:var(--ink)}
+
+header{background:
+  radial-gradient(circle at 47% 40%,rgba(246,227,192,.30) 0 16px,transparent 17px),
+  radial-gradient(circle at 55% 66%,rgba(246,227,192,.20) 0 9px,transparent 10px),
+  linear-gradient(150deg,#4b4d8c 0%,#2b2d5b 70%);
+  color:#fbefe3;border-radius:0 0 28px 28px;box-shadow:0 10px 26px rgba(43,45,91,.22);padding-bottom:14px}
+h1{color:#fbefe3;font-size:21px}
+.deck button{border:1.5px solid rgba(251,239,227,.55);color:#fbefe3;background:transparent}
+.deck button.on{background:#f6dfc9;border-color:#f6dfc9;color:#2b2d5b}
+main{padding-top:20px}
+nav{left:12px;right:12px;bottom:calc(var(--sab) + 8px);max-width:696px;margin:0 auto;padding:7px 6px;border-radius:30px;
+  background:rgba(255,250,245,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(43,45,91,.20)}
+
+nav button{min-height:54px;gap:3px;color:var(--sub)}
+nav button .ico{display:flex;align-items:center;justify-content:center;width:48px;height:30px;border-radius:15px;transition:background .2s,color .2s}
+nav button svg{width:22px;height:22px;stroke-width:1.8}
+nav button.on{color:var(--ink);font-weight:700}
+nav button.on .ico{background:var(--pri);color:var(--pri-fg)}
+.card{background:var(--card);border:none;border-radius:28px;box-shadow:var(--shadow);padding:20px}
+.prog{color:var(--sub)}
+.bar{height:8px;background:var(--peach);border-radius:999px}
+.bar i{background:linear-gradient(90deg,var(--coral),#f3ad98);border-radius:999px}
+.g{color:var(--ink)}
+.hint{color:var(--sub);margin-bottom:8px}
+.opt{background:var(--opt);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 4px 12px rgba(43,45,91,.05)}
+.opt:hover:not(:disabled){border-color:var(--coral)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--ngbg);border-color:var(--ng)}
+.res{border-radius:20px}
+.res.right{background:var(--okbg);border:1px solid var(--ok)}
+.res.wrong{background:var(--ngbg);border:1px solid var(--ng)}
+.ex{border-top:1px dashed var(--line)}
+.btn{background:var(--pri);color:var(--pri-fg);border-radius:999px;box-shadow:0 8px 20px rgba(43,45,91,.26)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.score{color:var(--coral-d)}
+.tools input,.tools select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px}
+.seg{background:rgba(255,255,255,.55);padding:5px;border-radius:999px;gap:2px;margin-bottom:14px;box-shadow:inset 0 0 0 1px rgba(239,220,209,.9)}
+
+.seg button{border:none;background:transparent;border-radius:999px;color:var(--sub);min-height:42px}
+.seg button.on{background:var(--pri);color:var(--pri-fg);font-weight:700;box-shadow:0 4px 12px rgba(43,45,91,.25)}
+.row{background:var(--card);border:none;border-radius:22px;box-shadow:0 6px 18px rgba(43,45,91,.07)}
+.rank{background:var(--pri);color:var(--pri-fg)}
+.mn{background:rgba(143,141,187,.16);color:var(--ink);border-radius:16px}
+.blank{border-bottom:2px solid var(--coral)}
+.vbtn{border:1.5px solid var(--pri);color:var(--ink);border-radius:999px;background:transparent}
+.vlink{color:var(--sub)}
+.vframe{border-radius:16px}
+.cal-head b{color:var(--ink)}
+.cal-head button{background:var(--card);color:var(--ink);border:none;border-radius:14px;box-shadow:0 3px 10px rgba(43,45,91,.08)}
+.cd{border:none;border-radius:16px;background:var(--card);box-shadow:0 2px 8px rgba(43,45,91,.05);color:var(--ink)}
+.cd.lv1{background:rgba(233,141,124,.28)}.cd.lv2{background:rgba(233,141,124,.50)}.cd.lv3{background:rgba(233,141,124,.76)}
+.cd.lv4{background:var(--coral-d);color:#fff}
+.cd.today{box-shadow:0 0 0 2px var(--pri)}
+.cd.sel{outline:2px solid var(--violet);outline-offset:1px}
+.cd.empty{box-shadow:none;background:none}
+.sum div{background:var(--card);border:none;border-radius:20px;box-shadow:0 4px 14px rgba(43,45,91,.07)}
+.sum b{color:var(--ink)}
+.note{color:var(--sub)}
+/* ==== 淺色系微調 ==== */
+:root{color-scheme:light;--pri:#f0a08f;--pri-fg:#2b2d5b;--acc:#c8604e}
+header{background:
+  radial-gradient(circle at 47% 42%,rgba(246,200,160,.55) 0 16px,transparent 17px),
+  radial-gradient(circle at 55% 68%,rgba(240,160,143,.40) 0 9px,transparent 10px),
+  linear-gradient(180deg,#fff8f2 0%,#fbe8df 100%);
+  color:var(--ink);box-shadow:0 8px 24px rgba(200,120,100,.16)}
+h1{color:var(--ink)}
+.deck button{border:1.5px solid rgba(43,45,91,.22);color:var(--ink);background:rgba(255,255,255,.55)}
+.deck button.on{background:var(--pri);border-color:var(--pri);color:var(--pri-fg);font-weight:700}
+.btn{box-shadow:0 8px 20px rgba(233,141,124,.45)}
+.seg button.on{box-shadow:0 4px 12px rgba(233,141,124,.45)}
+nav{box-shadow:0 10px 28px rgba(200,120,100,.20)}
+#next{box-shadow:0 8px 22px rgba(233,141,124,.50)}
+/* ==== 深藍 / 薄荷 / 琥珀 主題（參考 Wellness 設計）==== */
+:root{
+  color-scheme:light;
+  --bg:#f4f9f9;--card:#ffffff;--opt:#d8ece8;--ink:#1f3b66;--sub:#6f8aa0;--line:#d9e8e6;
+  --navy:#1f3b66;--mint:#c9e3df;--mint-l:#e4f2ef;--amber:#f2a848;--amber-d:#d98a1f;
+  --acc:#d98a1f;--coral:#f2a848;--coral-d:#e0942c;--peach:#d9eae7;--violet:#7fb3ad;
+  --ok:#2e8f6e;--okbg:#d6f0e3;--ng:#d65a4c;--ngbg:#fde3de;
+  --pri:#f2a848;--pri-fg:#1f3b66;--shadow:0 8px 24px rgba(31,59,102,.08);
+  --navh:78px;
+}
+body{background:linear-gradient(180deg,#f2f8f8 0%,#ffffff 60%);background-color:#fff;color:var(--ink)}
+header{background:#fff;color:var(--ink);border-radius:0;box-shadow:0 4px 16px rgba(31,59,102,.07);padding-bottom:12px}
+h1{color:var(--navy);font-size:22px;letter-spacing:.3px}
+h1 .amb{color:var(--amber)}
+.deck button{background:var(--mint-l);border:none;color:var(--ink)}
+.deck button.on{background:var(--navy);color:#fff;font-weight:700}
+nav{left:12px;right:12px;bottom:calc(var(--sab) + 8px);padding:6px;border-radius:999px;gap:4px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(31,59,102,.14);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 4px;border-radius:999px;
+  background:transparent;color:var(--sub);font-size:15px;font-weight:500;letter-spacing:.3px}
+nav button.on{background:var(--amber);color:var(--navy);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.bar{background:var(--mint-l)}
+.bar i{background:var(--amber)}
+.hint{color:var(--sub)}
+.g{background:var(--navy);color:#fff;padding:24px 18px;border-radius:22px;margin:8px 0 18px;text-align:center}
+.cz{background:var(--navy);color:#fff;padding:20px 18px;border-radius:22px;margin:8px 0 18px}
+.blank{border-bottom:3px solid var(--amber)}
+.hit{color:var(--amber);border-bottom:2px solid var(--amber)}
+.opt{background:var(--opt);color:var(--ink);border:1.5px solid transparent;border-radius:18px;box-shadow:none}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--ngbg);border-color:var(--ng)}
+.res.right{background:var(--okbg);border:1px solid var(--ok)}
+.res.wrong{background:var(--ngbg);border:1px solid var(--ng)}
+.mn{background:rgba(31,59,102,.07);color:var(--ink)}
+.btn{background:var(--amber);color:var(--navy);font-weight:700;box-shadow:0 8px 20px rgba(242,168,72,.40)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+#next{box-shadow:0 8px 22px rgba(242,168,72,.50)}
+.score{color:var(--amber-d)}
+.seg{background:var(--mint-l);box-shadow:none}
+.seg button{color:var(--sub)}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(31,59,102,.25)}
+.tools input,.tools select{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.row{background:var(--mint-l);box-shadow:none;border:none}
+.rank{background:var(--navy);color:#fff}
+.vbtn{border:1.5px solid var(--navy);color:var(--navy)}
+.sum div{background:var(--mint-l);box-shadow:none}
+.sum b{color:var(--navy)}
+/* 行事曆：深藍面板 */
+.calbox{background:var(--navy);color:#fff;border-radius:28px;padding:16px 14px 14px;box-shadow:0 10px 26px rgba(31,59,102,.22)}
+.calbox .cal-head b{color:#fff}
+.calbox .cal-head button{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.calbox .cw{color:rgba(255,255,255,.65)}
+.calbox .cd{background:transparent;color:#fff;box-shadow:none}
+.calbox .cd.lv1{background:#4a6a9c;color:#fff}
+.calbox .cd.lv2{background:#c9e3df;color:var(--navy)}
+.calbox .cd.lv3{background:#f7c47e;color:var(--navy)}
+.calbox .cd.lv4{background:var(--amber);color:var(--navy)}
+.calbox .cd.today{box-shadow:0 0 0 2px var(--amber)}
+.calbox .cd.sel{outline:2px solid #fff;outline-offset:1px}
+.calbox .cd.empty{background:none;box-shadow:none;outline:none}
+.legend{margin-top:10px}
 </style>
 </head>
 <body>
 <header>
   <div class="hrow">
-    <h1>N1 衝刺</h1>
+    <h1>N1 <span class="amb">衝刺</span></h1>
     <div class="deck" id="deck"><button data-k="grammar">文法</button><button data-k="vocab">單字</button></div>
   </div>
 </header>
 <main id="app"></main>
 <nav id="nav">
-  <button data-t="quiz" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><span>刷題</span></button>
-  <button data-t="all"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>總覽</span></button>
-  <button data-t="weak"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>常錯</span></button>
-  <button data-t="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>行事曆</span></button>
+  <button data-t="quiz" class="on">刷題</button>
+  <button data-t="all">總覽</button>
+  <button data-t="weak">常錯</button>
+  <button data-t="cal">行事曆</button>
 </nav>
 
 <script>
@@ -573,9 +721,9 @@ function renderCal(){
     rows.map(x=>`<div class="row"><div class="top"><span class="name">${esc(x.d.g)}</span><span class="st"><span class="ok">對 ${x.r}</span> ／ <span class="ng">錯 ${x.w}</span></span></div><div class="mean">${esc(x.d.m)}</div></div>`).join("")
     :`<div class="note" style="margin:12px 0">${calSel} 沒有練習紀錄。</div>`;
   const totalDays=Object.keys(log).filter(k=>dayStat(k).n).length;
-  app.innerHTML=`<div class="cal-head"><button id="pm">‹</button><b>${calY} 年 ${calM+1} 月</b><button id="nm">›</button></div>
-  <div class="cal-grid">${["日","一","二","三","四","五","六"].map(w=>`<div class="cw">${w}</div>`).join("")}${cells}</div>
-  <div class="legend">格子下方數字＝當天練習的不重複${DK().name}數；顏色越深練習越多（1–4、5–9、10–19、20 以上）。</div>
+  app.innerHTML=`<div class="calbox"><div class="cal-head"><button id="pm">‹</button><b>${calY} 年 ${calM+1} 月</b><button id="nm">›</button></div>
+  <div class="cal-grid">${["日","一","二","三","四","五","六"].map(w=>`<div class="cw">${w}</div>`).join("")}${cells}</div></div>
+  <div class="legend">格子下方數字＝當天練習的不重複${DK().name}數；顏色依序為藍、薄荷、淺橘、橘，越亮練習越多（1–4、5–9、10–19、20 以上）。</div>
   <div class="sum"><div><b>${monthDays}</b>本月練習天數</div><div><b>${monthIds.size}</b>本月${DK().name}數</div><div><b>${monthQ}</b>本月答題數</div><div><b>${streak()}</b>連續天數</div></div>
   ${detail}
   <div class="card" style="margin-top:18px"><b>資料備份與還原</b>
